@@ -3,8 +3,8 @@
 
   const languages = [
     { code: "en", label: "English", name: "English" },
-    { code: "hi", label: "हिन्दी", name: "Hindi" },
     { code: "hinglish", label: "Hinglish", name: "Hinglish" },
+    { code: "hi", label: "हिन्दी", name: "Hindi" },
     { code: "bn", label: "বাংলা", name: "Bengali" },
     { code: "gu", label: "ગુજરાતી", name: "Gujarati" },
     { code: "ur", label: "اردو", name: "Urdu" },
@@ -18,7 +18,7 @@
 
   const languageByCode = new Map(languages.map(language => [language.code, language]));
   const translateUrl = "https://translate.googleapis.com/translate_a/single";
-  const cacheKey = "shootmagic-translation-cache-v1";
+  const cacheKey = "shootmagic-translation-cache-v2";
   const appliedText = new WeakMap();
   const appliedAttributes = new WeakMap();
   const menu = document.createElement("div");
@@ -89,7 +89,7 @@
 
   function shouldSkip(element) {
     return !element || Boolean(element.closest(
-      ".language-switcher,.notranslate,[translate='no'],script,style,noscript,svg,pre,code,input,textarea"
+      ".language-switcher,.notranslate,[translate='no'],.brand-name,.logo,script,style,noscript,svg,pre,code,input,textarea"
     ));
   }
 
@@ -135,7 +135,6 @@
     const description = document.querySelector('meta[name="description"]');
     const descriptionEntry = description && createAttributeEntry(description, "content");
     if (descriptionEntry) entries.push(descriptionEntry);
-    entries.push({ kind: "title", original: document.title, source: document.title });
     return entries;
   }
 
@@ -203,9 +202,10 @@
 
   async function fetchTranslations(entries, language) {
     const target = language === "hinglish" ? "hi" : language;
+    const filtered = language === "hinglish" ? entries.filter(entry => !keepEnglishInHinglish(entry.source)) : entries;
     const cache = loadCache();
     const cachedBySource = cache[target] && typeof cache[target] === "object" ? cache[target] : {};
-    const uniqueSources = Array.from(new Set(entries.map(entry => entry.source)));
+    const uniqueSources = Array.from(new Set(filtered.map(entry => entry.source)));
     const missing = uniqueSources.filter(source => typeof cachedBySource[source] !== "string");
     const batches = makeBatches(missing.map(source => ({ source })));
     let batchIndex = 0;
@@ -227,61 +227,274 @@
     return cachedBySource;
   }
 
-  function romanizeHindi(text) {
+  function keepEnglishInHinglish(source) {
+    const trimmed = source.trim();
+    if (!trimmed) return true;
+    if (/^[₹$+\d\s.,:%/×–—\-•·()]+$/.test(trimmed)) return true;
+    const exactTerms = new Set([
+      "Shootmagic", "Album Maxx", "Shootmagic Album", "Maxx 2027", "Shootmagic Album Maxx 2027",
+      "MotionBook", "Shootmagic MotionBook", "Shootmagic PDF Converter", "Shootmagic AI Studio",
+      "Products", "Price", "Gallery", "Downloads", "Connect", "Contact Us", "About",
+      "Privacy Policy", "Portfolio", "Light", "Dark", "Solo", "Solo Plus", "Studio", "Studio Plus",
+      "Monthly Startup", "Yearly Professional", "Monthly Lab Pack", "Yearly Lab Pack",
+      "Photographer", "Lab", "Buy Now", "Request Trial", "Claim Christmas Offer", "Claim Yearly Offer",
+      "See Plans", "See All Plans", "Open MotionBook", "View Details", "All Products", "Coming Soon",
+      "AI Automation", "Fast Workflow", "Easy to Use", "Works with Photoshop", "3D Flipbook",
+      "Lifetime Client Link", "CHRISTMAS OFFER", "MERRY CHRISTMAS", "WINDOWS WORKFLOW",
+      "Adobe Photoshop", "WhatsApp", "Auto Album", "One Click", "Special Pages", "PDF Create",
+      "King Akash Dhruw", "Bilaspur, C.G.", "Bhilai, C.G.", "Balaghat, M.P."
+    ]);
+    if (exactTerms.has(trimmed)) return true;
+    // Keep short UI labels/pills/chips (1-4 words without sentence punctuation) in clean English.
+    const words = trimmed.split(/\s+/);
+    if (words.length <= 4 && !/[.!?]/.test(trimmed) && /^(?=.*[A-Za-z])[A-Za-z0-9₹+\-–—./•·&%,:\s]+$/.test(trimmed)) {
+      return true;
+    }
+    return false;
+  }
+
+  function applyHinglishTerms(hindi) {
+    const replacements = [
+      [/शूटमैजिक/g, "Shootmagic"],
+      [/एल्बम\s+मैक्स/g, "Album Maxx"],
+      [/मोशनबुक|मोशन\s+बुक/g, "MotionBook"],
+      [/एडोब\s+फ़ोटोशॉप|एडोब\s+फोटोशॉप/g, "Adobe Photoshop"],
+      [/फ़ोटोशॉप|फोटोशॉप/g, "Photoshop"],
+      [/विंडोज़|विंडोज/g, "Windows"],
+      [/व्हाट्सएप|व्हाट्सऐप/g, "WhatsApp"],
+      [/फ़्लिपबुक|फ्लिपबुक/g, "Flipbook"],
+      [/सॉफ़्टवेयर|सॉफ्टवेयर/g, "software"],
+      [/क्रिसमस\s+ऑफ़र|क्रिसमस\s+ऑफर/g, "Christmas Offer"],
+      [/क्रिसमस/g, "Christmas"],
+      [/मैरी\s+क्रिसमस/g, "Merry Christmas"],
+      [/वेडिंग\s+एल्बम|शादी\s+के\s+एल्बम|शादी\s+का\s+एल्बम/g, "wedding album"],
+      [/एल्बम\s+डिज़ाइनर|एल्बम\s+डिजाइनर/g, "album designer"],
+      [/एल्बम/g, "album"],
+      [/फ़ोटोग्राफ़रों|फोटोग्राफरों/g, "photographers"],
+      [/फ़ोटोग्राफ़र|फोटोग्राफर/g, "photographer"],
+      [/डिज़ाइनरों|डिजाइनरों/g, "designers"],
+      [/डिज़ाइनर|डिजाइनर/g, "designer"],
+      [/डिज़ाइनिंग|डिजाइनिंग/g, "designing"],
+      [/डिज़ाइन|डिजाइन/g, "design"],
+      [/ऑटोमेशन/g, "automation"],
+      [/स्वचालित/g, "automatic"],
+      [/वर्कफ़्लो|वर्कफ्लो/g, "workflow"],
+      [/टेम्पलेट्स|टेम्पलेट|टेम्प्लेट्स|टेम्प्लेट/g, "templates"],
+      [/क्रेडिट्स|क्रेडिट/g, "credits"],
+      [/कॉइन्स|कॉइन/g, "coins"],
+      [/क्लाइंट्स|क्लाइंट/g, "clients"],
+      [/ग्राहकों/g, "clients"],
+      [/ग्राहक/g, "client"],
+      [/लाइफ़टाइम|लाइफटाइम|आजीवन|जीवन\s+भर/g, "lifetime"],
+      [/लाइसेंस/g, "license"],
+      [/सदस्यता/g, "plan"],
+      [/योजनाएं|योजनाएँ/g, "plans"],
+      [/योजना/g, "plan"],
+      [/पीडीएफ|पीडीऍफ़/g, "PDF"],
+      [/पीसी/g, "PC"],
+      [/क्यूआर/g, "QR"],
+      [/लिंक/g, "link"],
+      [/स्क्रीन/g, "screen"],
+      [/डेस्कटॉप/g, "desktop"],
+      [/मोबाइल/g, "mobile"],
+      [/बैकग्राउंड/g, "background"],
+      [/क्लिपआर्ट/g, "clipart"],
+      [/वॉटरमार्क/g, "watermark"],
+      [/गुणवत्ता/g, "quality"],
+      [/डाउनलोड/g, "download"],
+      [/इंस्टॉल|स्थापना/g, "install"],
+      [/सेटअप/g, "setup"],
+      [/एक्टिवेशन|सक्रियण/g, "activation"],
+      [/पेशेवर/g, "professional"],
+      [/डिजिटल/g, "digital"],
+      [/प्रिव्यू|पूर्वावलोकन/g, "preview"],
+      [/फ़ीचर्स|फीचर्स|विशेषताएं|विशेषताएँ/g, "features"],
+      [/निःशुल्क|मुफ्त|मुफ़्त/g, "free"],
+      [/परीक्षण|ट्रायल/g, "trial"],
+      [/डेमो/g, "demo"],
+      [/गैलरी/g, "gallery"],
+      [/पोर्टफोलियो/g, "portfolio"],
+      [/सहायता|समर्थन/g, "support"],
+      [/संपर्क/g, "contact"],
+      [/जानकारी|विवरण/g, "details"],
+      [/संपूर्ण/g, "complete"],
+      [/सहजता\s+से/g, "smoothly"],
+      [/उपयोग/g, "use"],
+      [/3डी|3-डी/g, "3D"],
+      [/कंप्यूटरों|कंप्यूटर/g, "computer"],
+      [/तुरंत/g, "instantly"],
+      [/कृपया/g, "please"],
+      [/उपलब्ध/g, "available"],
+      [/ब्राउज़िंग|ब्राउज़/g, "browse"],
+      [/शेयर|साझा/g, "share"],
+      [/खरीदें/g, "buy"],
+      [/प्रक्रिया/g, "process"],
+      [/आवश्यकताएं|आवश्यकताएँ/g, "requirements"],
+      [/पृष्ठों/g, "pages"],
+      [/पृष्ठ|पेज/g, "page"],
+      [/तस्वीरें|तस्वीरों|फ़ोटो|फोटो/g, "photos"],
+      [/छवियों|छवि/g, "images"],
+      [/फ़ोल्डर|फोल्डर/g, "folder"],
+      [/फ़ाइलें|फाइलें|फ़ाइल|फाइल/g, "files"],
+      [/मिनटों/g, "minutes"],
+      [/घंटों/g, "hours"],
+      [/महीने|माह/g, "month"],
+      [/साल|वर्ष/g, "year"],
+      [/जीबी/g, "GB"],
+      [/ऑफ़र|ऑफर/g, "offer"],
+      [/छूट/g, "discount"],
+      [/कीमत|मूल्य/g, "price"],
+      [/जीएसटी/g, "GST"]
+    ];
+    let out = hindi;
+    for (const [pattern, replacement] of replacements) {
+      out = out.replace(pattern, replacement);
+    }
+    return out;
+  }
+
+  function romanizeHindiWord(word) {
+    if (!/[\u0900-\u097F]/.test(word)) return word;
+    const overrides = {
+      "है": "hai", "हैं": "hain", "हूँ": "hoon", "हूं": "hoon", "हो": "ho", "था": "tha", "थे": "the", "थी": "thi",
+      "में": "mein", "से": "se", "को": "ko", "का": "ka", "के": "ke", "की": "ki", "पर": "par", "तक": "tak",
+      "और": "aur", "या": "ya", "नहीं": "nahin", "ना": "na", "भी": "bhi", "ही": "hi", "तो": "to",
+      "यह": "yeh", "ये": "ye", "वह": "woh", "वे": "we", "इस": "is", "उस": "us", "इन": "in", "उन": "un",
+      "आप": "aap", "आपका": "aapka", "आपके": "aapke", "आपकी": "aapki", "हम": "hum", "हमारा": "humara", "हमारे": "humare", "हमारी": "humari",
+      "लिए": "liye", "साथ": "saath", "बाद": "baad", "पहले": "pehle", "अंदर": "andar", "बाहर": "baahar", "ऊपर": "upar", "नीचे": "neeche",
+      "क्या": "kya", "क्यों": "kyun", "कैसे": "kaise", "कब": "kab", "कहाँ": "kahan", "कौन": "kaun", "कितना": "kitna", "कितने": "kitne",
+      "करें": "karein", "करने": "karne", "करना": "karna", "करता": "karta", "करती": "karti", "करते": "karte", "किया": "kiya", "कर": "kar",
+      "बनाएं": "banaayein", "बनाएँ": "banaayein", "बनाने": "banaane", "बनाना": "banaana", "बनाया": "banaya", "बना": "bana",
+      "बदलें": "badlein", "खोलें": "kholein", "जानें": "jaanein", "मिलें": "milein", "उठाएं": "uthaayein", "उठाएँ": "uthaayein",
+      "चुनें": "chunein", "देखें": "dekhein", "पाएं": "paayein", "पाएँ": "paayein", "जोड़ें": "jodein", "जोड़ने": "jodne",
+      "रखें": "rakhein", "भेजें": "bhejein", "लें": "lein", "दें": "dein", "होता": "hota", "होती": "hoti", "होते": "hote", "होगा": "hoga",
+      "सकते": "sakte", "सकता": "sakta", "सकती": "sakti", "चाहिए": "chahiye", "गया": "gaya", "गई": "gayi", "गए": "gaye",
+      "एक": "ek", "दो": "do", "तीन": "teen", "चार": "chaar", "पाँच": "paanch", "पांच": "paanch", "सभी": "sabhi", "हर": "har", "कुछ": "kuch",
+      "अपना": "apna", "अपने": "apne", "अपनी": "apni", "बिना": "bina", "द्वारा": "dwara", "तैयार": "taiyaar", "शुरू": "shuru",
+      "आसान": "aasaan", "आसानी": "aasaani", "तेज़": "tez", "तेज": "tez", "बेहतर": "behtar", "सुंदर": "sundar", "खास": "khaas",
+      "नया": "naya", "नए": "naye", "नई": "nayi", "पूरी": "poori", "पूरा": "poora", "पूरे": "poore", "सिर्फ": "sirf", "केवल": "sirf",
+      "ज़्यादा": "zyada", "ज्यादा": "zyada", "कम": "kam", "बहुत": "bahut", "सीधे": "seedhe", "तय": "tay", "जब": "jab", "तब": "tab", "अगर": "agar", "यदि": "agar"
+    };
+    if (overrides[word]) return overrides[word];
+
     const consonants = {
       "क": "k", "ख": "kh", "ग": "g", "घ": "gh", "ङ": "ng", "च": "ch", "छ": "chh",
       "ज": "j", "झ": "jh", "ञ": "ny", "ट": "t", "ठ": "th", "ड": "d", "ढ": "dh",
       "ण": "n", "त": "t", "थ": "th", "द": "d", "ध": "dh", "न": "n", "प": "p",
       "फ": "ph", "ब": "b", "भ": "bh", "म": "m", "य": "y", "र": "r", "ल": "l",
       "व": "v", "श": "sh", "ष": "sh", "स": "s", "ह": "h", "क़": "q", "ख़": "kh",
-      "ग़": "gh", "ज़": "z", "ड़": "r", "ढ़": "rh", "फ़": "f", "य़": "y"
+      "ग़": "gh", "ज़": "z", "ड़": "d", "ढ़": "dh", "फ़": "f", "य़": "y"
     };
     const vowels = {
       "अ": "a", "आ": "aa", "इ": "i", "ई": "ee", "उ": "u", "ऊ": "oo",
       "ऋ": "ri", "ए": "e", "ऐ": "ai", "ओ": "o", "औ": "au", "ऑ": "o"
     };
     const matras = {
-      "ा": "aa", "ि": "i", "ी": "ee", "ु": "u", "ू": "oo", "ृ": "ri",
+      "ा": "aa", "ि": "i", "ी": "i", "ु": "u", "ू": "oo", "ृ": "ri",
       "े": "e", "ै": "ai", "ो": "o", "ौ": "au", "ॉ": "o"
     };
-    const marks = { "ं": "n", "ँ": "n", "ः": "h", "़": "", "।": ".", "॥": ".." };
-    const nuktaForms = { "क": "q", "ख": "kh", "ग": "gh", "ज": "z", "ड": "r", "ढ": "rh", "फ": "f", "य": "y" };
-    let result = "";
-    let pendingConsonant = -1;
-    let lastConsonant = "";
-    for (const character of text) {
-      if (consonants[character]) {
-        pendingConsonant = result.length;
-        lastConsonant = character;
-        result += consonants[character] + "a";
-      } else if (character === "़" && pendingConsonant !== -1) {
-        if (nuktaForms[lastConsonant]) result = result.slice(0, pendingConsonant) + nuktaForms[lastConsonant] + "a";
-      } else if (matras[character] && pendingConsonant !== -1) {
-        result = result.slice(0, -1) + matras[character];
-        pendingConsonant = -1;
-        lastConsonant = "";
-      } else if (character === "्" && pendingConsonant !== -1) {
-        result = result.slice(0, -1);
-        pendingConsonant = -1;
-        lastConsonant = "";
-      } else if (vowels[character]) {
-        result += vowels[character];
-        pendingConsonant = -1;
-        lastConsonant = "";
-      } else {
-        if (character !== "़") {
-          result += Object.prototype.hasOwnProperty.call(marks, character) ? marks[character] : character;
-          pendingConsonant = -1;
-          lastConsonant = "";
+    const nuktaForms = { "क": "q", "ख": "kh", "ग": "gh", "ज": "z", "ड": "d", "ढ": "dh", "फ": "f", "य": "y" };
+
+    const chars = Array.from(word);
+    // Tokenize into syllables so schwa deletion works naturally
+    const tokens = [];
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      if (consonants[ch]) {
+        let base = consonants[ch];
+        if (chars[i + 1] === "़") {
+          base = nuktaForms[ch] || base;
+          i++;
+        }
+        // Handle conjuncts क्ष, त्र, ज्ञ, श्र
+        if (chars[i + 1] === "्" && i + 2 < chars.length && consonants[chars[i + 2]]) {
+          const nextC = chars[i + 2];
+          if (ch === "क" && nextC === "ष") { base = "ksh"; i += 2; }
+          else if (ch === "त" && nextC === "र") { base = "tr"; i += 2; }
+          else if (ch === "ज" && nextC === "ञ") { base = "gy"; i += 2; }
+          else if (ch === "श" && nextC === "र") { base = "shr"; i += 2; }
+          else {
+            tokens.push({ type: "c", text: base, schwa: false });
+            i++;
+            continue;
+          }
+          if (chars[i + 1] === "़") i++;
+        }
+        if (chars[i + 1] === "्") {
+          tokens.push({ type: "c", text: base, schwa: false });
+          i++;
+        } else if (matras[chars[i + 1]]) {
+          tokens.push({ type: "cv", text: base + matras[chars[i + 1]], hasMatra: true });
+          i++;
+        } else {
+          tokens.push({ type: "ca", text: base, schwa: true });
+        }
+      } else if (vowels[ch]) {
+        tokens.push({ type: "v", text: vowels[ch] });
+      } else if (ch === "ं" || ch === "ँ") {
+        tokens.push({ type: "n", text: "n" });
+      } else if (ch === "ः") {
+        tokens.push({ type: "m", text: "h" });
+      } else if (ch === "।" || ch === "॥") {
+        tokens.push({ type: "m", text: ch === "।" ? "." : ".." });
+      } else if (ch !== "़") {
+        tokens.push({ type: "o", text: ch });
+      }
+    }
+
+    // Natural Hindi schwa deletion: drop trailing 'a' on final consonant (unless single consonant or after halant cluster)
+    const syllableCount = tokens.filter(t => t.type === "ca" || t.type === "cv" || t.type === "v").length;
+    if (syllableCount >= 2) {
+      const last = tokens[tokens.length - 1];
+      const prev = tokens[tokens.length - 2];
+      if (last && last.type === "ca" && prev && prev.type !== "c") {
+        last.schwa = false;
+      } else if (prev && prev.type === "ca" && last && (last.type === "n" || last.type === "m")) {
+        // Keep short 'a' before anusvara at word end only when needed (e.g., mein handled by overrides)
+      }
+      // Drop medial schwa in 3+ syllable CVC-CV words (e.g., ka-ra-na -> karna)
+      for (let i = 1; i < tokens.length - 1; i++) {
+        if (
+          tokens[i].type === "ca" &&
+          (tokens[i - 1].type === "ca" || tokens[i - 1].type === "cv" || tokens[i - 1].type === "v") &&
+          tokens[i + 1].type === "cv"
+        ) {
+          tokens[i].schwa = false;
         }
       }
     }
-    return result;
+
+    let out = "";
+    for (let i = 0; i < tokens.length; i++) {
+      const t = tokens[i];
+      if (t.type === "ca") {
+        out += t.text + (t.schwa ? "a" : "");
+      } else if (t.type === "n") {
+        const nextT = tokens[i + 1];
+        const useM = nextT && /^[pb]/.test(nextT.text || "");
+        out += useM ? "m" : "n";
+      } else {
+        out += t.text;
+      }
+    }
+    return out;
+  }
+
+  function romanizeHindi(text) {
+    const prepped = applyHinglishTerms(text);
+    return prepped
+      .split(/([\u0900-\u097F]+)/)
+      .map(part => (/[\u0900-\u097F]/.test(part) ? romanizeHindiWord(part) : part))
+      .join("")
+      .replace(/\s+([.,!?;:])/g, "$1")
+      .replace(/\s{2,}/g, " ")
+      .trim();
   }
 
   function applyEntries(entries, translations, language) {
     const romanize = language === "hinglish";
     entries.forEach(entry => {
+      if (romanize && keepEnglishInHinglish(entry.source)) return;
       let value = translations[entry.source];
       if (typeof value !== "string") return;
       if (romanize) value = romanizeHindi(value);
@@ -299,8 +512,6 @@
           appliedAttributes.set(entry.node, attributes);
         }
         attributes.set(entry.attribute, value);
-      } else if (entry.kind === "title" && document.title === entry.original) {
-        document.title = value;
       }
     });
   }
@@ -366,7 +577,7 @@
       const entries = collectInitialEntries();
       await translateEntries(entries, activeLanguage);
       button.setAttribute("aria-busy", "false");
-      announce(activeLanguage === "hinglish" ? "Hinglish uses Romanized Hindi." : "");
+      announce(activeLanguage === "hinglish" ? "Hinglish: Natural Hindi + English." : "");
       observeDynamicContent();
     } catch (error) {
       button.setAttribute("aria-busy", "false");
@@ -400,7 +611,7 @@
     if (!languageByCode.has(code)) return;
     menu.hidden = true;
     button.setAttribute("aria-expanded", "false");
-    if (code === activeLanguage && (status.hidden || status.textContent === "Hinglish uses Romanized Hindi.")) return;
+    if (code === activeLanguage && (status.hidden || status.textContent === "Hinglish: Natural Hindi + English.")) return;
     saveLanguage(code);
     window.location.reload();
   }
