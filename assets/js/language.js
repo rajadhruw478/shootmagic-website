@@ -13,8 +13,7 @@
     { code: "ta", label: "தமிழ்", name: "Tamil" },
     { code: "ml", label: "മലയാളം", name: "Malayalam" },
     { code: "kn", label: "ಕನ್ನಡ", name: "Kannada" },
-    { code: "pa", label: "ਪੰਜਾਬੀ", name: "Punjabi" },
-    { code: "as", label: "অসমীয়া", name: "Assamese" }
+    { code: "pa", label: "ਪੰਜਾਬੀ", name: "Punjabi" }
   ];
 
   const languageByCode = new Map(languages.map(language => [language.code, language]));
