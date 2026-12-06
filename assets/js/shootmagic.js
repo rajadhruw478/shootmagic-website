@@ -55,6 +55,43 @@ if(priceTabs.length){
  if(location.hash==='#motionbook')selectPriceTab(1);
 }
 
+// Contact page FAQ submenu tab switcher (Contact & Enquiry / FAQ).
+const contactTabs=[...document.querySelectorAll('[data-contact-tab]')];
+if(contactTabs.length){
+ const contactPanels=contactTabs.map(tab=>document.getElementById(tab.getAttribute('aria-controls')));
+ function selectContactTab(index){
+  contactTabs.forEach((tab,tabIndex)=>{
+   const selected=tabIndex===index;
+   tab.setAttribute('aria-selected',String(selected));
+   tab.tabIndex=selected?0:-1;
+   if(contactPanels[tabIndex])contactPanels[tabIndex].hidden=!selected;
+  });
+ }
+ contactTabs.forEach((tab,index)=>{
+  tab.addEventListener('click',()=>selectContactTab(index));
+  tab.addEventListener('keydown',event=>{
+   let next=index;
+   if(event.key==='ArrowRight')next=(index+1)%contactTabs.length;
+   else if(event.key==='ArrowLeft')next=(index-1+contactTabs.length)%contactTabs.length;
+   else if(event.key==='Home')next=0;
+   else if(event.key==='End')next=contactTabs.length-1;
+   else return;
+   event.preventDefault();
+   selectContactTab(next);
+   contactTabs[next].focus();
+  });
+ });
+ document.querySelectorAll('[data-contact-jump="enquiry"]').forEach(btn=>btn.addEventListener('click',()=>{
+  selectContactTab(0);
+  contactTabs[0]?.focus();
+ }));
+ function syncContactHash(){
+  if(location.hash==='#faq')selectContactTab(1);
+ }
+ syncContactHash();
+ window.addEventListener('hashchange',syncContactHash);
+}
+
 // Site-wide Christmas festive atmosphere: snow, header lights, pointer trail & click burst.
 (() => {
  const root = document.documentElement;
