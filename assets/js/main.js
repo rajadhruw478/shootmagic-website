@@ -54,8 +54,10 @@
   document.querySelectorAll('.navmenu .toggle-dropdown').forEach(navmenu => {
     navmenu.addEventListener('click', function(e) {
       e.preventDefault();
-      this.parentNode.classList.toggle('active');
-      this.parentNode.nextElementSibling.classList.toggle('dropdown-active');
+      const expanded = this.parentNode.getAttribute('aria-expanded') !== 'true';
+      this.parentNode.classList.toggle('active', expanded);
+      this.parentNode.setAttribute('aria-expanded', String(expanded));
+      this.parentNode.nextElementSibling.classList.toggle('dropdown-active', expanded);
       e.stopImmediatePropagation();
     });
   });

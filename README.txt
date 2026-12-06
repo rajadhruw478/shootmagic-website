@@ -10,7 +10,9 @@ CONTENT TO CONFIRM BEFORE LAUNCH
 3. Request Trial opens WhatsApp. No setup URL was supplied, so there is no fake download link.
 4. Hero is a labeled product illustration, not a real app screenshot. Replace its product-visual block with your actual screenshot when available.
 5. No fake reviews, user counts, guarantees or payment collection.
-6. Confirm applicable sales terms, refund policy and privacy notice before introducing payment/data collection.
+6. This website collects contact-form enquiries but does not collect payments. Review privacy-policy.html against actual data handling, retention and service providers before launch.
+7. MotionBook app data practices should also be reviewed against the notice shown inside the app.
+8. The language selector sends public page text to Google's web translation service when a visitor chooses a non-English language. Review the privacy notice if the provider or behavior changes.
 
 PUBLISH VIA GITHUB + CLOUDFLARE PAGES
 1. Create your GitHub repository; upload CONTENTS of this folder so index.html is at repository root.
@@ -19,6 +21,14 @@ PUBLISH VIA GITHUB + CLOUDFLARE PAGES
 4. Deploy and open the provided pages.dev address.
 5. Add your domain through Pages > Custom domains. Follow its DNS instructions. An apex domain needs the Cloudflare nameserver configuration.
 6. Test mobile navigation, all WhatsApp links and phone link on your domain.
+
+CONTACT EMAIL DELIVERY VIA RESEND
+The contact page sends email through a Cloudflare Pages Function at /api/contact.
+1. Verify shootmagic.in (or another sender domain) with Resend and configure the DNS records Resend provides in Cloudflare.
+2. In Cloudflare Pages > Settings > Variables and Secrets, add RESEND_API_KEY as an encrypted secret.
+3. Add RESEND_FROM_EMAIL as a variable using a sender address on the verified domain, for example: Shootmagic Website <website@shootmagic.in>.
+4. Redeploy the Pages project. Form submissions are delivered to info@shootmagic.in; visitor email is used as Reply-To.
+5. Test the form on the deployed domain. Opening HTML directly from disk does not run Cloudflare Pages Functions.
 
 GitHub is source storage here. GitHub Pages is not recommended for this software sales site under its commercial-use restrictions.
 Hosting references: https://developers.cloudflare.com/pages/get-started/git-integration/ and https://developers.cloudflare.com/pages/configuration/custom-domains/
@@ -76,3 +86,5 @@ V21: About Our Work studio photograph generated; Akash Dhruw original uploaded p
 V22: About business Instagram moved to left panel opposite Explore Our Products. Allura calligraphy names with Source Sans 3 body typography and local fallbacks. Equal-height desktop panels with bottom-aligned actions; mobile panels wrap naturally.
 
 V23: Personal Instagram moved opposite Get in Touch in founder panel bottom action row. Calligraphy replaced with restrained bold italic Manrope. Shootmagic soft gold / Akash muted teal with darker light-theme variants.
+
+V24: Added an accessible language selector to every page for English, Hindi, Hinglish, Bengali, Gujarati, Urdu, Marathi, Telugu, Tamil, Malayalam, Kannada, Punjabi and Assamese. Google Translate translates the full page after language selection; the preference is kept between pages. Hinglish uses Romanized Hindi; Urdu switches the document to right-to-left. Translation requires internet access and depends on Google's web translation service and availability.

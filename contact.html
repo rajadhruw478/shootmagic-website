@@ -40,9 +40,58 @@
 
 <body class="index-page" data-theme="dark">
 
-  <header id="header" class="header d-flex align-items-center fixed-top"><div class="container position-relative d-flex align-items-center justify-content-between"><a href="index.html" class="logo d-flex align-items-center"><img class="brand-logo" src="assets/img/shootmagic-logo.png" width="48" height="48" alt="Shootmagic logo"><span class="brand-name">Shootmagic</span></a><nav id="navmenu" class="navmenu"><ul><li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="price.html">Price</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="templates.html">Templates</a></li><li><a href="downloads.html">Downloads</a></li><li><a href="about.html">About</a></li><li><a href="contact.html" aria-current="page">Contact</a></li><li><a href="portfolio.html">Portfolio</a></li></ul><i class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Toggle navigation" role="button" tabindex="0"></i></nav><button class="theme-toggle" type="button" aria-label="Switch color theme"><i class="bi bi-sun"></i><span>Light</span></button></div></header>
+  <header id="header" class="header d-flex align-items-center fixed-top"><div class="container position-relative d-flex align-items-center justify-content-between"><a href="index.html" class="logo d-flex align-items-center"><img class="brand-logo" src="assets/img/shootmagic-logo.png" width="48" height="48" alt="Shootmagic logo"><span class="brand-name">Shootmagic</span></a><nav id="navmenu" class="navmenu"><ul>  <li><a href="album-maxx.html">Album Maxx</a></li><li><a href="motionbook.html">MotionBook</a></li><li><a href="products.html">Products</a></li><li><a href="price.html">Price</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="downloads.html">Downloads</a></li><li class="dropdown"><a href="#" aria-haspopup="true" aria-expanded="false"><span>Connect</span><i class="bi bi-chevron-down toggle-dropdown" role="button" tabindex="0" aria-label="Toggle Connect submenu"></i></a><ul><li><a href="contact.html" aria-current="page">Contact Us</a></li><li><a href="about.html">About</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li></ul></li><li><a href="portfolio.html">Portfolio</a></li></ul><i class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Toggle navigation" role="button" tabindex="0"></i></nav><button class="theme-toggle" type="button" aria-label="Switch color theme"><i class="bi bi-sun"></i><span>Light</span></button></div></header>
 
-  <main class="main compact-page contact-page"><section class="page-intro"><div class="container"><span class="eyebrow">LET’S CONNECT</span><h1>Contact Shootmagic</h1><p>Software enquiries, product trials and help choosing your album workflow.</p></div></section><section class="section"><div class="container"><div class="row gy-5"><div class="col-lg-5"><h2>Connect with us.</h2><p>Share what you need for your studio. Contact the team on WhatsApp for product enquiries and setup assistance.</p><div class="contact-method"><i class="bi bi-geo-alt"></i><div><strong>Visit Our Studio</strong><p>Bilaspur, Chhattisgarh</p></div></div><div class="contact-method"><i class="bi bi-envelope"></i><div><strong>Send Email</strong><p>Please contact us on WhatsApp.</p></div></div><div class="contact-method"><i class="bi bi-whatsapp"></i><div><strong>Call / WhatsApp</strong><p><a class="contact-whatsapp" href="https://wa.me/919406431478?text=Hi%2C%20I%20am%20interested%20in%20Shootmagic%20Album%20Maxx%202027." target="_blank" rel="noopener">9406431478</a></p></div></div></div><div class="col-lg-7"><form class="demo-contact-form"><h3>Prepare your enquiry.</h3><p>Prepare your enquiry here, then continue to WhatsApp to review and send your message.</p><div class="row g-3"><div class="col-md-6"><label for="enquiry-name">Your Name</label><input id="enquiry-name" name="name" autocomplete="name" required></div><div class="col-md-6"><label for="enquiry-email">Email</label><input id="enquiry-email" name="email" type="email" autocomplete="email" required></div><div class="col-12"><label for="enquiry-product">Product</label><select id="enquiry-product" name="product"><option>Shootmagic Album Maxx 2027</option><option>Shootmagic PDF Converter</option><option>Shootmagic AI Studio</option></select></div><div class="col-12"><label for="enquiry-message">Your Message</label><textarea id="enquiry-message" name="message" rows="5" required placeholder="Your Windows / Photoshop version and what you would like to know"></textarea></div></div><button type="submit" class="button primary">Continue to WhatsApp <i class="bi bi-arrow-right"></i></button><output id="enquiry-preview" aria-live="polite"></output></form></div></div></div></section></main>
+  <main class="main compact-page contact-page">
+    <section class="page-intro">
+      <div class="container"><span class="eyebrow">LET’S CONNECT</span><h1>Contact Shootmagic</h1><p>Software enquiries, product trials and help choosing your album workflow.</p></div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="row gy-5">
+          <div class="col-lg-5">
+            <h2>Connect with us.</h2>
+            <p>Share what you need for your studio. Contact the team on WhatsApp for product enquiries and setup assistance.</p>
+            <a class="contact-method contact-method-link" href="tel:+919406431478" aria-label="Call Shootmagic at +91 94064 31478">
+              <i class="bi bi-telephone"></i><div><strong>Call Us</strong><p>+91 94064 31478</p></div><i class="bi bi-arrow-up-right contact-method-arrow"></i>
+            </a>
+            <button type="button" class="contact-method contact-method-button" id="email-mode-trigger" aria-controls="email-contact-form">
+              <i class="bi bi-envelope"></i><span><strong>Send Email</strong><small>Open our email enquiry form</small></span><i class="bi bi-arrow-right email-open-arrow"></i>
+            </button>
+            <div class="contact-method">
+              <i class="bi bi-geo-alt"></i><div><strong>Visit Our Office</strong><p>Bilaspur, Chhattisgarh</p></div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="contact-forms">
+              <form class="demo-contact-form whatsapp-contact-form">
+                <h3>Prepare your enquiry.</h3><p>Share your details and continue to WhatsApp to review and send your message.</p>
+                <div class="row g-3">
+                  <div class="col-md-6"><label for="enquiry-name">Your Name</label><input id="enquiry-name" name="name" autocomplete="name" required></div>
+                  <div class="col-md-6"><label for="enquiry-email">Email</label><input id="enquiry-email" name="email" type="email" autocomplete="email" required></div>
+                  <div class="col-12"><label for="enquiry-product">Product</label><select id="enquiry-product" name="product"><option>Shootmagic Album Maxx 2027</option><option>Shootmagic MotionBook</option><option>Shootmagic PDF Converter</option><option>Shootmagic AI Studio</option></select></div>
+                  <div class="col-12"><label for="enquiry-message">Your Message</label><textarea id="enquiry-message" name="message" rows="5" required placeholder="Tell us what you would like to know"></textarea></div>
+                </div>
+                <button type="submit" class="button primary">Continue to WhatsApp <i class="bi bi-arrow-right"></i></button><output id="enquiry-preview" aria-live="polite"></output>
+              </form>
+              <form class="demo-contact-form email-contact-form" id="email-contact-form" action="/api/contact" method="post" hidden>
+                <div class="contact-form-heading"><div><span class="eyebrow">EMAIL SHOOTMAGIC</span><h3>How can we help?</h3></div><button type="button" class="contact-form-back" id="whatsapp-mode-trigger"><i class="bi bi-arrow-left"></i> WhatsApp form</button></div>
+                <p>Your message will be sent to <a href="mailto:info@shootmagic.in">info@shootmagic.in</a>. See our <a href="privacy-policy.html">Privacy Policy</a> for how enquiry details are handled.</p>
+                <div class="row g-3">
+                  <div class="col-md-6"><label for="email-name">Your Name</label><input id="email-name" name="name" autocomplete="name" required maxlength="120"></div>
+                  <div class="col-md-6"><label for="email-address">Your Email</label><input id="email-address" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+                  <div class="col-12"><label for="email-product">What is this about?</label><select id="email-product" name="product" required><option value="General enquiry">General enquiry</option><option>Shootmagic Album Maxx 2027</option><option>Shootmagic MotionBook</option><option>Shootmagic PDF Converter</option><option>Shootmagic AI Studio</option></select></div>
+                  <div class="col-12"><label for="email-message">Your Message</label><textarea id="email-message" name="message" rows="6" required maxlength="5000" placeholder="Write your message here..."></textarea></div>
+                  <div class="contact-honeypot" aria-hidden="true"><label for="email-website">Leave this field empty</label><input id="email-website" name="website" tabindex="-1" autocomplete="off"></div>
+                </div>
+                <button type="submit" class="button primary email-submit">Send Email <i class="bi bi-send"></i></button><output class="email-contact-status" aria-live="polite"></output>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer id="footer" class="footer light-background"><div class="container py-4"><div class="footer-row"><div><strong>Shootmagic Album Maxx 2027</strong><p>Album designing software for Windows & Photoshop.</p></div><div><a href="index.html#features">Features</a> · <a href="index.html#pricing">Plans</a> · <a href="contact.html" aria-current="page">Contact</a></div></div><hr><div class="footer-row"><small>© Shootmagic 2026–2027. All Rights Reserved.</small><a href="https://www.instagram.com/shootmagic_albummaxx/" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram"></i> @shootmagic_albummaxx</a><div class="credits">Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> | <a href="https://bootstrapmade.com/tools/">DevTools</a></div></div></div></footer>
 
@@ -66,6 +115,7 @@
 <script src="assets/js/page-transitions.js"></script>
 <script src="assets/js/video-config.js"></script>
 <script src="assets/js/videos.js"></script>
-<script src="assets/js/slides.js"></script><script src="assets/js/refinements.js"></script><dialog id="image-lightbox" class="image-lightbox" aria-label="Full screen image preview"><button type="button" class="lightbox-close" aria-label="Close full screen preview"><i class="bi bi-x-lg"></i></button><img id="lightbox-image" alt=""><button type="button" class="lightbox-prev" aria-label="Previous preview"><i class="bi bi-chevron-left"></i></button><button type="button" class="lightbox-next" aria-label="Next preview"><i class="bi bi-chevron-right"></i></button><p id="lightbox-caption"></p></dialog><script src="assets/js/lightbox.js"></script><a class="floating-contact" href="https://wa.me/919406431478?text=Hi%2C%20please%20share%20Shootmagic%20Album%20Maxx%202027%20details." target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i><span>9406431478<small>Chat with Shootmagic</small></span></a></body>
+<script src="assets/js/slides.js"></script><script src="assets/js/refinements.js"></script><script src="assets/js/contact-form.js"></script><dialog id="image-lightbox" class="image-lightbox" aria-label="Full screen image preview"><button type="button" class="lightbox-close" aria-label="Close full screen preview"><i class="bi bi-x-lg"></i></button><img id="lightbox-image" alt=""><button type="button" class="lightbox-prev" aria-label="Previous preview"><i class="bi bi-chevron-left"></i></button><button type="button" class="lightbox-next" aria-label="Next preview"><i class="bi bi-chevron-right"></i></button><p id="lightbox-caption"></p></dialog><script src="assets/js/lightbox.js"></script><a class="floating-contact" href="https://wa.me/919406431478?text=Hi%2C%20please%20share%20Shootmagic%20Album%20Maxx%202027%20details." target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i><span>9406431478<small>Chat with Shootmagic</small></span></a><script src="assets/js/language.js"></script>
+</body>
 
 </html>
