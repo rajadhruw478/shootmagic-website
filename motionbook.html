@@ -18,7 +18,7 @@
   <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
   <link href="assets/css/main.css" rel="stylesheet">
-  <link href="assets/css/shootmagic.css" rel="stylesheet">
+  <link href="assets/css/shootmagic.css?v=20261206q" rel="stylesheet">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("shootmagic-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 </head>
 
@@ -48,32 +48,82 @@
   </header>
 
   <main class="main compact-page motionbook-page">
-    <section class="motionbook-hero">
+    <section class="motionbook-hero xmas-hero motion-xmas-hero">
+      <div class="xmas-santa-fly" aria-hidden="true">
+        <svg viewBox="0 0 260 72" fill="none">
+          <path d="M8 46 Q42 52 76 42" stroke="#ffd43b" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round"/>
+          <path d="M18 53 Q50 58 84 48" stroke="#ff595e" stroke-opacity=".45" stroke-width="1.4" stroke-dasharray="2 5" stroke-linecap="round"/>
+          <path d="M72 50 C88 54 114 54 128 45" stroke="#ffd43b" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M82 40 L124 40 L129 29 L115 29 L109 36 L86 36 Z" fill="#c92a2a" stroke="#ffd43b" stroke-width="1.4" stroke-linejoin="round"/>
+          <circle cx="101" cy="28" r="5" fill="#ffd8a8"/>
+          <path d="M96 24 C97 17 107 17 109 24 Z" fill="#d9383a"/>
+          <circle cx="110" cy="23" r="2" fill="#fff"/>
+          <path d="M94 34 C96 29 106 29 108 35" fill="#d9383a"/>
+          <path d="M126 35 L194 31" stroke="#ffd43b" stroke-opacity=".65" stroke-width="1.2"/>
+          <g fill="#ffd43b">
+            <path d="M160 39 C165 33 175 33 180 39 L183 47 M162 40 L158 48 M179 34 L184 26 L189 29 M184 26 L182 21 M184 26 L188 22" stroke="#ffd43b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="190" cy="29" r="1.8" fill="#ff595e"/>
+            <path d="M204 35 C209 29 219 29 224 35 L227 43 M206 36 L202 44 M223 30 L228 22 L233 25 M228 22 L226 17 M228 22 L232 18" stroke="#ffd43b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="234" cy="25" r="2.1" fill="#ff595e"/>
+          </g>
+        </svg>
+      </div>
+      <div class="xmas-garland" aria-hidden="true">
+        <svg class="xmas-ornament xmas-orn-1" viewBox="0 0 64 120" fill="none"><line x1="32" y1="0" x2="32" y2="54" stroke="url(#xmasGoldMb)" stroke-width="1.5"/><rect x="25" y="50" width="14" height="8" rx="2" fill="#ffd43b"/><circle cx="32" cy="84" r="26" fill="url(#xmasRedMb)" stroke="#ffd43b" stroke-opacity=".55" stroke-width="1.5"/><path d="M12 80 Q32 94 52 80" stroke="#ffd43b" stroke-width="2" stroke-linecap="round"/><path d="M16 92 Q32 104 48 92" stroke="#fff" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round"/><defs><linearGradient id="xmasGoldMb" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd43b" stop-opacity="0"/><stop offset="1" stop-color="#ffd43b"/></linearGradient><radialGradient id="xmasRedMb" cx="35%" cy="30%" r="70%"><stop stop-color="#ff6b6b"/><stop offset=".55" stop-color="#c92a2a"/><stop offset="1" stop-color="#6b1111"/></radialGradient></defs></svg>
+        <svg class="xmas-ornament xmas-orn-2" viewBox="0 0 56 140" fill="none"><line x1="28" y1="0" x2="28" y2="76" stroke="#ffd43b" stroke-opacity=".6" stroke-width="1.5"/><path d="M28 74 L33 88 L48 88 L36 97 L40 112 L28 103 L16 112 L20 97 L8 88 L23 88 Z" fill="#ffd43b"/><circle cx="28" cy="95" r="24" fill="#ffd43b" fill-opacity=".12"/></svg>
+        <svg class="xmas-ornament xmas-orn-3" viewBox="0 0 60 105" fill="none"><line x1="30" y1="0" x2="30" y2="42" stroke="#ffd43b" stroke-opacity=".65" stroke-width="1.5"/><rect x="24" y="38" width="12" height="7" rx="2" fill="#ffd43b"/><circle cx="30" cy="70" r="22" fill="url(#xmasGreenMb)" stroke="#ffd43b" stroke-opacity=".5" stroke-width="1.5"/><path d="M14 67 Q30 78 46 67" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round"/><defs><radialGradient id="xmasGreenMb" cx="35%" cy="30%" r="70%"><stop stop-color="#51cf66"/><stop offset=".55" stop-color="#1f7a43"/><stop offset="1" stop-color="#0d3b20"/></radialGradient></defs></svg>
+      </div>
       <div class="container">
         <div class="row align-items-center gy-5">
           <div class="col-lg-6">
-            <span class="motion-eyebrow"><i class="bi bi-stars"></i> A NEW WAY TO KEEP THE MOMENT</span>
+            <span class="motion-eyebrow home-offer-kicker">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L14.3 7H9.7L12 2Z" fill="#ffd43b"/><path d="M12 6L17 12H7L12 6Z" fill="#2f9e44"/><path d="M12 10L19 18H5L12 10Z" fill="#2b8a3e"/><rect x="10.5" y="18" width="3" height="4" rx="1" fill="#ffd43b"/></svg>
+              MERRY CHRISTMAS · DIGITAL WEDDING ALBUMS
+            </span>
             <h1>Every page<br>holds a <em>promise.</em></h1>
-            <p>Turn wedding photographs into a cinematic 3D digital flipbook. Built for photographers and labs to create, publish and share albums that feel alive on every screen.</p>
-            <div class="actions">
-              <a class="button motion-primary" href="https://app.shootmagic.in" target="_blank" rel="noopener noreferrer">Open MotionBook <i class="bi bi-arrow-up-right"></i></a>
-              <a class="button motion-outline" href="#motionbook-plans">See Plans</a>
-            </div>
-          </div>
-          <div class="col-lg-6">
-            <div class="motionbook-stage" aria-label="Animated 3D digital album preview">
-              <div class="motion-glow"></div>
-              <div class="motion-book">
-                <div class="motion-page motion-cover">
-                  <span>SHOOTMAGIC</span>
-                  <strong>Some days<br>stay with us</strong>
-                  <small>2027</small>
+            <p class="motion-xmas-copy">Create &amp; deliver stunning 3D Digital Wedding Album Flipbooks to your clients for lifetime—built for photographers and labs to shine on every screen.</p>
+            <div class="motion-xmas-offer">
+              <svg class="xmas-santa-hat motion-offer-hat" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 42 C14 20 34 10 50 18 C43 22 40 30 44 42 Z" fill="#d9383a"/><ellipse cx="28" cy="43" rx="20" ry="6" fill="#fff"/><circle cx="51" cy="18" r="5" fill="#fff"/></svg>
+              <div class="motion-offer-top">
+                <span class="motion-offer-label"><i class="bi bi-gift-fill" aria-hidden="true"></i> CHRISTMAS OFFER · SAVE ₹120/MO</span>
+                <span class="motion-offer-off">40% OFF</span>
+              </div>
+              <div class="motion-offer-mid">
+                <div class="motion-offer-rate">
+                  <strong>₹179</strong>
+                  <div class="motion-offer-meta">
+                    <span>/ month</span>
+                    <del>MRP ₹299</del>
+                  </div>
                 </div>
-                <div class="motion-page motion-spread">
-                  <img src="assets/img/wedding-album-demo.webp" alt="Wedding photographs presented in MotionBook">
+                <div class="motion-offer-perks">
+                  <span><i class="bi bi-coin" aria-hidden="true"></i> 50 Credits / Mo</span>
+                  <span><i class="bi bi-infinity" aria-hidden="true"></i> Lifetime Flipbooks</span>
                 </div>
               </div>
-              <span class="motion-caption">CINEMATIC • 3D • SHAREABLE</span>
+              <div class="motion-offer-foot">Instant Share Link · Branded QR Code · Desktop &amp; Mobile</div>
+            </div>
+            <div class="actions">
+              <a class="button motion-primary" href="https://app.shootmagic.in" target="_blank" rel="noopener noreferrer">Claim Christmas Offer <i class="bi bi-arrow-up-right"></i></a>
+              <a class="button motion-outline" href="#motionbook-plans">See All Plans</a>
+            </div>
+            <p class="home-photoshop-note"><i class="bi bi-infinity"></i> Give clients a Digital Wedding Album Flipbook for lifetime · Desktop &amp; Mobile</p>
+          </div>
+          <div class="col-lg-6">
+            <div class="home-product-stage motion-xmas-stage" aria-label="Animated 3D MotionBook Digital Wedding Album Flipbook">
+              <div class="home-product-glow xmas-glow" aria-hidden="true"></div>
+              <span class="xmas-twinkle xmas-twinkle-1" aria-hidden="true">✦</span>
+              <span class="xmas-twinkle xmas-twinkle-2" aria-hidden="true">✦</span>
+              <span class="xmas-twinkle xmas-twinkle-3" aria-hidden="true">❄</span>
+              <figure class="motion-flipbook-art">
+                <img src="assets/img/motionbook-christmas-flipbook.png" width="884" height="695" alt="Shootmagic MotionBook 3D Digital Wedding Album Flipbook Christmas Edition">
+              </figure>
+              <div class="home-stage-dock" aria-label="MotionBook highlights">
+                <div class="home-dock-item"><i class="bi bi-journal-richtext" aria-hidden="true"></i><span>3D Flipbook</span></div>
+                <div class="home-dock-item"><i class="bi bi-coin" aria-hidden="true"></i><span>50 Credits / Mo</span></div>
+                <div class="home-dock-item"><i class="bi bi-infinity" aria-hidden="true"></i><span>Lifetime Client Link</span></div>
+              </div>
+              <span class="home-stage-label"><i class="bi bi-link-45deg" aria-hidden="true"></i> CINEMATIC 3D · QR CODE · SHAREABLE</span>
             </div>
           </div>
         </div>
@@ -111,84 +161,159 @@
           <p class="motion-trial-note"><i class="bi bi-stars"></i> Free trial — 3 free coins for 7 days</p>
           <div class="row g-4">
             <div class="col-lg-6">
-              <article class="motion-plan-card">
-                <span class="motion-plan-period">MONTHLY</span>
+              <article class="motion-plan-card xmas-plan-featured xmas-plan-has-hat">
+                <svg class="xmas-santa-hat xmas-card-hat" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 42 C14 20 34 10 50 18 C43 22 40 30 44 42 Z" fill="#d9383a"/><ellipse cx="28" cy="43" rx="20" ry="6" fill="#fff"/><circle cx="51" cy="18" r="5" fill="#fff"/></svg>
+                <span class="motion-plan-period">CHRISTMAS OFFER · MONTHLY</span>
                 <h3>Monthly Startup</h3>
-                <div class="motion-plan-price"><del>₹299</del><strong>₹199</strong><span>/ for 1 month</span></div>
-                <p class="motion-per-day">Just ₹6.63/day</p>
-                <p class="motion-plan-summary">40 credits per month with photographer ad included.</p>
+                <div class="motion-plan-price"><del>₹299</del><strong>₹179</strong><span>/ per month</span></div>
+                <p class="motion-per-day">40% OFF · Just ₹5.97/day (Save ₹120)</p>
+                <p class="motion-plan-summary">50 credits per month — create &amp; deliver Digital Wedding Album flipbooks to your clients for lifetime.</p>
                 <ul>
-                  <li><i class="bi bi-check-circle-fill"></i> Publish unlimited albums*</li>
+                  <li><i class="bi bi-check-circle-fill"></i> 50 monthly credits included</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Lifetime client Digital Flipbook access</li>
                   <li><i class="bi bi-check-circle-fill"></i> Branded flipbook QR codes</li>
                   <li><i class="bi bi-check-circle-fill"></i> Client reviews &amp; engagement</li>
                 </ul>
                 <dl class="motion-plan-facts">
-                  <div><dt>Total amount</dt><dd>₹199</dd></div>
+                  <div><dt>Total amount</dt><dd>₹179</dd></div>
                   <div><dt>Validity</dt><dd>30 days</dd></div>
-                  <div><dt>Coins included</dt><dd>40 coins</dd></div>
-                  <div><dt>Daily limit</dt><dd>5 total / day (4 Create)*</dd></div>
+                  <div><dt>Credits included</dt><dd>50 credits</dd></div>
+                  <div><dt>Client flipbook access</dt><dd>Lifetime</dd></div>
+                  <div><dt>Daily limit</dt><dd>5 / day*</dd></div>
                   <div><dt>Photographer ad</dt><dd>Included</dd></div>
                 </dl>
-                <a class="button motion-primary" href="https://app.shootmagic.in" target="_blank" rel="noopener noreferrer">Open MotionBook <i class="bi bi-arrow-up-right"></i></a>
+                <a class="button motion-primary" href="https://app.shootmagic.in" target="_blank" rel="noopener noreferrer">Claim Christmas Offer <i class="bi bi-arrow-up-right"></i></a>
               </article>
             </div>
             <div class="col-lg-6">
-              <article class="motion-plan-card motion-plan-featured">
-                <span class="motion-plan-period">YEARLY · BEST VALUE</span>
+              <article class="motion-plan-card motion-plan-featured xmas-plan-featured xmas-plan-has-hat">
+                <svg class="xmas-santa-hat xmas-card-hat" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 42 C14 20 34 10 50 18 C43 22 40 30 44 42 Z" fill="#d9383a"/><ellipse cx="28" cy="43" rx="20" ry="6" fill="#fff"/><circle cx="51" cy="18" r="5" fill="#fff"/></svg>
+                <span class="motion-plan-period">CHRISTMAS OFFER · YEARLY BEST VALUE</span>
                 <h3>Yearly Professional</h3>
-                <div class="motion-plan-price"><del>₹2,199</del><strong>₹999</strong><span>/ for 1 year</span></div>
-                <p class="motion-per-day">Only ₹2.74/day</p>
-                <p class="motion-plan-summary">999 credits per year (effectively unlimited).</p>
+                <div class="motion-plan-price"><del>₹2,199</del><strong>₹899</strong><span>/ for 1 year</span></div>
+                <p class="motion-per-day">59% OFF · Only ₹2.46/day (Save ₹1,300)</p>
+                <p class="motion-plan-summary">999 credits per year (effectively unlimited) — deliver Digital Wedding Album flipbooks for lifetime.</p>
                 <ul>
                   <li><i class="bi bi-check-circle-fill"></i> Publish unlimited albums*</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Lifetime client Digital Flipbook access</li>
                   <li><i class="bi bi-check-circle-fill"></i> Branded flipbook QR codes</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Add studio assistants</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Priority support</li>
+                  <li><i class="bi bi-check-circle-fill"></i> Add studio assistants &amp; priority support</li>
                 </ul>
                 <dl class="motion-plan-facts">
-                  <div><dt>Total amount</dt><dd>₹999</dd></div>
+                  <div><dt>Total amount</dt><dd>₹899</dd></div>
                   <div><dt>Validity</dt><dd>365 days</dd></div>
                   <div><dt>Coins included</dt><dd>Unlimited*</dd></div>
-                  <div><dt>Daily limit</dt><dd>5 total / day (4 Create)*</dd></div>
+                  <div><dt>Client flipbook access</dt><dd>Lifetime</dd></div>
+                  <div><dt>Daily limit</dt><dd>5 / day*</dd></div>
                   <div><dt>Photographer ad</dt><dd>Included</dd></div>
                 </dl>
-                <a class="button motion-primary" href="https://app.shootmagic.in" target="_blank" rel="noopener noreferrer">Open MotionBook <i class="bi bi-arrow-up-right"></i></a>
+                <a class="button motion-primary" href="https://app.shootmagic.in" target="_blank" rel="noopener noreferrer">Claim Yearly Offer <i class="bi bi-arrow-up-right"></i></a>
               </article>
             </div>
           </div>
           <p class="motion-plan-terms">* Unlimited publishing is subject to MotionBook fair-use terms and conditions.</p>
         </section>
         <section class="motion-plan-panel" id="lab-plans" role="tabpanel" aria-labelledby="plan-tab-lab" hidden>
-          <p class="motion-trial-note"><i class="bi bi-stars"></i> Lab welcome — 7 free coins for 3 days</p>
+          <p class="motion-trial-note"><i class="bi bi-stars"></i> Lab welcome — 7 free coins for 3 days · Photographer ad included in all tiers</p>
           <div class="row g-4">
             <div class="col-lg-6">
-              <article class="motion-plan-card">
-                <span class="motion-plan-period">MONTHLY COINS</span>
-                <h3>Monthly Lab Pack</h3>
-                <div class="motion-coin-rate"><span>Current rate</span><strong>₹20 <small>/ coin</small></strong><span class="motion-save">Save 50%</span></div>
-                <p class="motion-plan-summary">51 coins · valid for 30 days</p>
-                <dl class="motion-plan-facts">
-                  <div><dt>Coin rate tiers shown</dt><dd>1–10: ₹40 · 11–50: ₹30 · 51–100: ₹20</dd></div>
-                  <div><dt>Photographer ad</dt><dd>Optional · +₹10 / coin</dd></div>
-                  <div><dt>Subtotal</dt><dd>₹1,020</dd></div>
-                  <div><dt>Total incl. 18% GST</dt><dd>₹1,204</dd></div>
+              <article class="motion-plan-card lab-calc-card xmas-plan-featured xmas-plan-has-hat" data-lab-calc="monthly">
+                <svg class="xmas-santa-hat xmas-card-hat" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 42 C14 20 34 10 50 18 C43 22 40 30 44 42 Z" fill="#d9383a"/><ellipse cx="28" cy="43" rx="20" ry="6" fill="#fff"/><circle cx="51" cy="18" r="5" fill="#fff"/></svg>
+                <div class="lab-calc-head">
+                  <div>
+                    <span class="motion-plan-period">CHRISTMAS OFFER · MONTHLY COINS</span>
+                    <h3>Monthly Lab Pack</h3>
+                  </div>
+                </div>
+                <div class="lab-calc-banner tier-emerald" data-lab-banner>
+                  <div class="lab-calc-banner-top">
+                    <span>Current rate</span>
+                    <span class="lab-calc-save" data-lab-save>Save 38%</span>
+                  </div>
+                  <div class="lab-calc-rate-row">
+                    <del data-lab-old-rate>₹30</del>
+                    <strong data-lab-rate>₹25</strong>
+                    <span>/ coin</span>
+                    <span class="lab-calc-gst-pill">+18% GST</span>
+                  </div>
+                  <div class="lab-calc-banner-bottom">
+                    <span data-lab-coins-summary>51 coins · 30 days</span>
+                    <span class="lab-calc-total-pill">Total: <strong data-lab-banner-total>₹1,505</strong> <small>incl. 18% GST</small></span>
+                  </div>
+                </div>
+                <div class="lab-calc-input-row">
+                  <label for="mb-lab-monthly-coins">Number of coins (1–100)</label>
+                  <input id="mb-lab-monthly-coins" type="number" min="1" max="100" value="51" data-lab-input>
+                </div>
+                <div class="lab-calc-slider-wrap">
+                  <input type="range" class="lab-calc-range" min="0" max="300" value="201" aria-label="Select monthly coins" data-lab-range>
+                </div>
+                <div class="lab-calc-tiers">
+                  <button type="button" class="lab-calc-tier tier-dot-1" data-tier-jump="1"><span><i></i>1–10</span><strong><del>₹50</del>₹40/coin</strong></button>
+                  <button type="button" class="lab-calc-tier tier-dot-2" data-tier-jump="11"><span><i></i>11–50</span><strong><del>₹40</del>₹35/coin</strong></button>
+                  <button type="button" class="lab-calc-tier tier-dot-3 is-active" data-tier-jump="51"><span><i></i>51–100</span><strong><del>₹30</del>₹25/coin</strong></button>
+                </div>
+                <div class="lab-calc-ad-badge">
+                  <span><i class="bi bi-award-fill" aria-hidden="true"></i> Photographer Ad</span>
+                  <small>INCLUDED IN ALL TIERS</small>
+                </div>
+                <dl class="lab-calc-gst-box">
+                  <div><dt>Subtotal</dt><dd data-lab-subtotal>₹1,275</dd></div>
+                  <div><dt>GST (18%)</dt><dd data-lab-gst>₹230</dd></div>
+                  <div><dt>Client flipbook access</dt><dd>Lifetime</dd></div>
+                  <div class="lab-calc-grand"><dt>Payable incl. 18% GST</dt><dd data-lab-total>₹1,505</dd></div>
                 </dl>
-                <a class="button motion-primary" href="https://app.shootmagic.in" target="_blank" rel="noopener noreferrer">Open MotionBook <i class="bi bi-arrow-up-right"></i></a>
+                <a class="button motion-primary lab-calc-cta" href="https://app.shootmagic.in" target="_blank" rel="noopener noreferrer">Buy Now · <span data-lab-btn-total>₹1,505</span> <small>(incl. 18% GST)</small> <i class="bi bi-arrow-up-right"></i></a>
               </article>
             </div>
             <div class="col-lg-6">
-              <article class="motion-plan-card motion-plan-featured">
-                <span class="motion-plan-period">YEARLY COINS · BEST RATE</span>
-                <h3>Yearly Lab Pack</h3>
-                <div class="motion-coin-rate"><span>Current rate</span><strong>₹10 <small>/ coin</small></strong><span class="motion-save">Save 75%</span></div>
-                <p class="motion-plan-summary">1,001 coins · valid for 365 days</p>
-                <dl class="motion-plan-facts">
-                  <div><dt>Coin rate tiers shown</dt><dd>201–400: ₹18 · 401–1,000: ₹14 · 1,001–4,500: ₹10</dd></div>
-                  <div><dt>Photographer ad</dt><dd>Optional · +₹10 / coin</dd></div>
-                  <div><dt>Subtotal</dt><dd>₹10,010</dd></div>
-                  <div><dt>Total incl. 18% GST</dt><dd>₹11,812</dd></div>
+              <article class="motion-plan-card motion-plan-featured lab-calc-card xmas-plan-featured xmas-plan-has-hat" data-lab-calc="yearly">
+                <svg class="xmas-santa-hat xmas-card-hat" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 42 C14 20 34 10 50 18 C43 22 40 30 44 42 Z" fill="#d9383a"/><ellipse cx="28" cy="43" rx="20" ry="6" fill="#fff"/><circle cx="51" cy="18" r="5" fill="#fff"/></svg>
+                <div class="lab-calc-head">
+                  <div>
+                    <span class="motion-plan-period">CHRISTMAS OFFER · YEARLY BEST RATE</span>
+                    <h3>Yearly Lab Pack</h3>
+                  </div>
+                </div>
+                <div class="lab-calc-banner tier-emerald" data-lab-banner>
+                  <div class="lab-calc-banner-top">
+                    <span>Current rate</span>
+                    <span class="lab-calc-save" data-lab-save>Save 65%</span>
+                  </div>
+                  <div class="lab-calc-rate-row">
+                    <del data-lab-old-rate>₹20</del>
+                    <strong data-lab-rate>₹14</strong>
+                    <span>/ coin</span>
+                    <span class="lab-calc-gst-pill">+18% GST</span>
+                  </div>
+                  <div class="lab-calc-banner-bottom">
+                    <span data-lab-coins-summary>1,001 coins · 365 days</span>
+                    <span class="lab-calc-total-pill">Total: <strong data-lab-banner-total>₹16,537</strong> <small>incl. 18% GST</small></span>
+                  </div>
+                </div>
+                <div class="lab-calc-input-row">
+                  <label for="mb-lab-yearly-coins">Number of coins (201–4,500)</label>
+                  <input id="mb-lab-yearly-coins" type="number" min="201" max="4500" value="1001" data-lab-input>
+                </div>
+                <div class="lab-calc-slider-wrap">
+                  <input type="range" class="lab-calc-range" min="0" max="300" value="201" aria-label="Select yearly coins" data-lab-range>
+                </div>
+                <div class="lab-calc-tiers">
+                  <button type="button" class="lab-calc-tier tier-dot-1" data-tier-jump="201"><span><i></i>201–400</span><strong><del>₹28</del>₹22/coin</strong></button>
+                  <button type="button" class="lab-calc-tier tier-dot-2" data-tier-jump="401"><span><i></i>401–1,000</span><strong><del>₹24</del>₹18/coin</strong></button>
+                  <button type="button" class="lab-calc-tier tier-dot-3 is-active" data-tier-jump="1001"><span><i></i>1,001–4,500</span><strong><del>₹20</del>₹14/coin</strong></button>
+                </div>
+                <div class="lab-calc-ad-badge">
+                  <span><i class="bi bi-award-fill" aria-hidden="true"></i> Photographer Ad</span>
+                  <small>INCLUDED IN ALL TIERS</small>
+                </div>
+                <dl class="lab-calc-gst-box">
+                  <div><dt>Subtotal</dt><dd data-lab-subtotal>₹14,014</dd></div>
+                  <div><dt>GST (18%)</dt><dd data-lab-gst>₹2,523</dd></div>
+                  <div><dt>Client flipbook access</dt><dd>Lifetime</dd></div>
+                  <div class="lab-calc-grand"><dt>Payable incl. 18% GST</dt><dd data-lab-total>₹16,537</dd></div>
                 </dl>
-                <a class="button motion-primary" href="https://app.shootmagic.in" target="_blank" rel="noopener noreferrer">Open MotionBook <i class="bi bi-arrow-up-right"></i></a>
+                <a class="button motion-primary lab-calc-cta" href="https://app.shootmagic.in" target="_blank" rel="noopener noreferrer">Buy Now · <span data-lab-btn-total>₹16,537</span> <small>(incl. 18% GST)</small> <i class="bi bi-arrow-up-right"></i></a>
               </article>
             </div>
           </div>
@@ -247,10 +372,10 @@
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/site-config.js"></script>
-  <script src="assets/js/shootmagic.js"></script>
+  <script src="assets/js/shootmagic.js?v=20261206f"></script>
   <script src="assets/js/page-transitions.js"></script>
   <script src="assets/js/refinements.js"></script>
-  <script src="assets/js/motionbook-plans.js"></script>
+  <script src="assets/js/motionbook-plans.js?v=20261206m"></script>
   <a class="floating-contact" href="https://wa.me/919406431478?text=Hi%2C%20please%20share%20Shootmagic%20details." target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i><span>9406431478<small>Chat with Shootmagic</small></span></a>
 <script src="assets/js/language.js"></script>
 </body>
