@@ -722,9 +722,8 @@ html[data-theme="light"] .price-page .plan-card.xmas-plan-featured,html[data-the
 .home-stage-track{display:flex;width:100%;transition:transform .78s cubic-bezier(.22,.8,.22,1);will-change:transform}
 .home-stage-slide{position:relative;flex:0 0 100%;width:100%;height:100vh;min-height:660px;padding:106px clamp(16px,4vw,52px) 70px;display:flex;align-items:stretch;overflow:hidden;background:#050507}
 .home-stage-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;pointer-events:none;background:#050507}
-.home-stage-video--ambient{opacity:.3;filter:blur(2px) saturate(1.15);transform:scale(1.03)}
 .home-video-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(4,5,8,.62) 0%,transparent 28%,transparent 76%,rgba(4,5,8,.66) 100%)}
-.home-video-scrim--motion{background:radial-gradient(ellipse 68% 58% at 50% 52%,rgba(88,28,135,.22),rgba(5,5,9,.78) 70%,rgba(4,5,8,.92) 100%)}
+.home-video-scrim--motion{background:radial-gradient(ellipse 72% 62% at 50% 48%,rgba(126,34,206,.26),rgba(14,9,28,.88) 58%,#050508 100%)}
 .home-stage-slide--motion{padding:clamp(108px,12.5vh,140px) clamp(16px,4vw,52px) clamp(128px,14vh,148px)}
 .home-stage-inner.home-stage-motionbook{justify-content:center;gap:clamp(12px,2vh,22px)}
 .home-stage-slide--motion .home-xmas-ribbon{margin-bottom:5px;padding:4px 14px 4px 16px}
