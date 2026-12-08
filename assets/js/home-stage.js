@@ -159,6 +159,175 @@
   if (joinBtn && cfg.motionbookJoinUrl) joinBtn.href = cfg.motionbookJoinUrl;
   if (dashBtn && cfg.motionbookDashboardUrl) dashBtn.href = cfg.motionbookDashboardUrl;
 
+  // Screen 2 Center Interactive Dummy 3D Album Showcase (auto-rotate + clickable dots/arrows + click to open original album)
+  const demoStage = track.querySelector('#mb-demo-stage');
+  const demoTrack = track.querySelector('#mb-demo-track');
+  const demoDots = track.querySelector('#mb-demo-dots');
+  const demoPrev = track.querySelector('.mb-demo-arrow.is-prev');
+  const demoNext = track.querySelector('.mb-demo-arrow.is-next');
+  const defaultAlbumUrl = cfg.motionbookAlbumUrl || 'https://app.shootmagic.in/view/2bce3cc5de0f4fcab10530263478d39c';
+  const demoAlbums = Array.isArray(cfg.motionbookDemoAlbums) && cfg.motionbookDemoAlbums.length
+    ? cfg.motionbookDemoAlbums
+    : [
+        { title: 'Royal Wedding', subtitle: '3D Gold Keepsake Book', image: 'assets/img/demo-albums/royal-wedding.jpg', url: defaultAlbumUrl },
+        { title: 'Pre-Wedding Story', subtitle: 'Golden Sunset Spreads', image: 'assets/img/demo-albums/pre-wedding.jpg', url: defaultAlbumUrl },
+        { title: 'Wedding Ceremony', subtitle: 'Flat Pages · Magic Glow', image: 'assets/img/demo-albums/reception.jpg', url: defaultAlbumUrl },
+        { title: 'Ring Ceremony', subtitle: 'Luxury Editorial Flipbook', image: 'assets/img/demo-albums/engagement.jpg', url: defaultAlbumUrl },
+        { title: 'Baby Milestone', subtitle: 'Warm Studio Memory Book', image: 'assets/img/demo-albums/baby-milestone.jpg', url: defaultAlbumUrl }
+      ];
+
+  if (demoStage && demoTrack && demoDots && demoAlbums.length) {
+    let demoActive = Math.min(2, demoAlbums.length - 1);
+    let demoTimer = null;
+    const DEMO_DELAY = 3200;
+    const demoCards = [];
+
+    demoAlbums.forEach((album, index) => {
+      const card = document.createElement('a');
+      card.className = 'mb-demo-card';
+      card.href = album.url || defaultAlbumUrl;
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
+      card.setAttribute('aria-label', `Open ${album.title || 'MotionBook Album'} in browser`);
+
+      const img = document.createElement('img');
+      img.src = album.image;
+      img.alt = album.title || 'Sample wedding album';
+      img.loading = 'eager';
+
+      const scrim = document.createElement('span');
+      scrim.className = 'mb-demo-card-scrim';
+      scrim.setAttribute('aria-hidden', 'true');
+
+      const chip = document.createElement('span');
+      chip.className = 'mb-demo-play-chip';
+      chip.setAttribute('aria-hidden', 'true');
+      chip.innerHTML = '<i class="bi bi-play-fill"></i> View Live';
+
+      const meta = document.createElement('span');
+      meta.className = 'mb-demo-card-meta';
+      const strong = document.createElement('strong');
+      strong.textContent = album.title || `Album ${index + 1}`;
+      const small = document.createElement('small');
+      small.textContent = album.subtitle || 'Open 3D Flipbook';
+      meta.appendChild(strong);
+      meta.appendChild(small);
+
+      card.appendChild(img);
+      card.appendChild(scrim);
+      card.appendChild(chip);
+      card.appendChild(meta);
+      card.addEventListener('click', event => {
+        event.stopPropagation();
+        scheduleNextSwitch();
+      });
+      demoTrack.appendChild(card);
+      demoCards.push(card);
+
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'mb-demo-dot';
+      dot.setAttribute('aria-label', `Show ${album.title || `Album ${index + 1}`}`);
+      dot.addEventListener('click', event => {
+        event.stopPropagation();
+        showDemoAlbum(index);
+        restartDemoAuto();
+        scheduleNextSwitch();
+      });
+      demoDots.appendChild(dot);
+    });
+
+    function showDemoAlbum(index) {
+      demoActive = ((index % demoAlbums.length) + demoAlbums.length) % demoAlbums.length;
+      const mobileSpacing = window.innerWidth < 640 ? 92 : 146;
+
+      demoCards.forEach((card, cardIndex) => {
+        let offset = cardIndex - demoActive;
+        if (offset > demoAlbums.length / 2) offset -= demoAlbums.length;
+        if (offset < -demoAlbums.length / 2) offset += demoAlbums.length;
+
+        const distance = Math.abs(offset);
+        const x = offset * mobileSpacing;
+        const scale = offset === 0 ? 1 : distance === 1 ? 0.8 : 0.62;
+        const rotate = offset * -9;
+        const y = distance === 0 ? -4 : distance === 1 ? 10 : 22;
+        const opacity = distance > 2 ? 0 : distance === 2 ? 0.56 : 1;
+        const zIndex = 10 - distance;
+
+        card.style.transform = `translate3d(${x}px, ${y}px, ${-distance * 95}px) rotateY(${rotate}deg) scale(${scale})`;
+        card.style.opacity = String(opacity);
+        card.style.zIndex = String(zIndex);
+        card.style.filter = offset === 0 ? 'brightness(1.06)' : 'brightness(.72)';
+        card.classList.toggle('is-active', offset === 0);
+        card.classList.toggle('is-hidden', distance > 2);
+        card.setAttribute('aria-current', offset === 0 ? 'true' : 'false');
+        card.tabIndex = distance > 2 ? -1 : 0;
+      });
+
+      [...demoDots.children].forEach((dot, dotIndex) => {
+        dot.setAttribute('aria-current', dotIndex === demoActive ? 'true' : 'false');
+      });
+    }
+
+    function stopDemoAuto() {
+      if (demoTimer) window.clearInterval(demoTimer);
+      demoTimer = null;
+    }
+    function startDemoAuto() {
+      stopDemoAuto();
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      demoTimer = window.setInterval(() => showDemoAlbum(demoActive + 1), DEMO_DELAY);
+    }
+    function restartDemoAuto() {
+      stopDemoAuto();
+      startDemoAuto();
+    }
+
+    if (demoPrev) {
+      demoPrev.addEventListener('click', event => {
+        event.stopPropagation();
+        showDemoAlbum(demoActive - 1);
+        restartDemoAuto();
+        scheduleNextSwitch();
+      });
+    }
+    if (demoNext) {
+      demoNext.addEventListener('click', event => {
+        event.stopPropagation();
+        showDemoAlbum(demoActive + 1);
+        restartDemoAuto();
+        scheduleNextSwitch();
+      });
+    }
+
+    let demoTouchX = 0;
+    demoStage.addEventListener('touchstart', event => {
+      demoTouchX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    demoStage.addEventListener('touchend', event => {
+      const delta = event.changedTouches[0].clientX - demoTouchX;
+      if (Math.abs(delta) > 36) {
+        showDemoAlbum(demoActive + (delta < 0 ? 1 : -1));
+        restartDemoAuto();
+        scheduleNextSwitch();
+      }
+    }, { passive: true });
+
+    demoStage.addEventListener('mouseenter', () => {
+      stopDemoAuto();
+      scheduleNextSwitch();
+    });
+    demoStage.addEventListener('mouseleave', startDemoAuto);
+    demoStage.addEventListener('pointerdown', event => {
+      event.stopPropagation();
+      scheduleNextSwitch();
+    });
+    window.addEventListener('resize', () => showDemoAlbum(demoActive));
+
+    showDemoAlbum(demoActive);
+    startDemoAuto();
+  }
+
   function setLoggedIn(isLoggedIn) {
     if (!authGuest || !authLogged) return;
     authGuest.hidden = Boolean(isLoggedIn);
@@ -167,20 +336,23 @@
 
   function hasSessionCookie() {
     const c = document.cookie || '';
-    return /(?:^|;\s*)(shootmagic_logged_in|mb_logged_in|shootmagic_session|mb_user)=([^;]+)/i.test(c);
+    return /(?:^|;\s*)shootmagic_logged_in=(?:1|true)(?:;|$)/i.test(c);
   }
 
   if (hasSessionCookie()) {
     setLoggedIn(true);
-  } else if (cfg.motionbookAuthCheckUrl) {
-    fetch(cfg.motionbookAuthCheckUrl, { credentials: 'include' })
-      .then(res => (res.ok ? res.json() : null))
-      .then(data => {
-        if (data && (data.loggedIn || data.authenticated || data.user)) {
-          setLoggedIn(true);
-        }
-      })
-      .catch(() => {});
+  } else {
+    setLoggedIn(false);
+    if (cfg.motionbookAuthCheckUrl) {
+      fetch(cfg.motionbookAuthCheckUrl, { credentials: 'include' })
+        .then(res => (res.ok ? res.json() : null))
+        .then(data => {
+          if (data && (data.loggedIn || data.authenticated || data.user)) {
+            setLoggedIn(true);
+          }
+        })
+        .catch(() => {});
+    }
   }
 
   // Initialize Slide 0 cleanly
@@ -189,4 +361,93 @@
   syncPanels(0);
   playAllVisibleVideos(0);
   scheduleNextSwitch();
+
+  // Pause hero carousel auto-advance briefly when user interacts inside Screen 1 feature cards
+  stage.querySelectorAll('.am-intro-cards').forEach(nav => {
+    nav.addEventListener('mouseenter', () => {
+      if (inactivityTimer) window.clearTimeout(inactivityTimer);
+    });
+    nav.addEventListener('mouseleave', () => scheduleNextSwitch());
+    nav.addEventListener('pointerdown', e => {
+      e.stopPropagation();
+      scheduleNextSwitch();
+    });
+  });
+
+  // Animated gold particles for Screen 1 intro (renders on both real Slide 0 and its infinite RTL clone)
+  const particleCanvases = [...stage.querySelectorAll('.am-intro-particles')];
+  if (particleCanvases.length) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const states = particleCanvases.map(canvas => ({
+      canvas,
+      ctx: canvas.getContext('2d'),
+      w: 0,
+      h: 0,
+      items: []
+    })).filter(s => s.ctx);
+
+    let particleFrame = 0;
+
+    function resizeParticles() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      states.forEach(s => {
+        const host = s.canvas.parentElement;
+        const rect = host ? host.getBoundingClientRect() : { width: window.innerWidth, height: window.innerHeight };
+        s.w = Math.max(1, Math.round(rect.width));
+        s.h = Math.max(1, Math.round(rect.height));
+        s.canvas.width = Math.round(s.w * dpr);
+        s.canvas.height = Math.round(s.h * dpr);
+        s.canvas.style.width = `${s.w}px`;
+        s.canvas.style.height = `${s.h}px`;
+        s.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.min(75, Math.max(28, Math.floor(s.w / 20)));
+        s.items = Array.from({ length: count }, () => ({
+          x: Math.random() * s.w,
+          y: Math.random() * s.h,
+          r: Math.random() * 1.6 + 0.35,
+          vy: Math.random() * 0.34 + 0.08,
+          vx: (Math.random() - 0.5) * 0.18,
+          a: Math.random() * 0.5 + 0.12,
+          p: Math.random() * 6.28
+        }));
+      });
+    }
+
+    function drawParticles(t = 0) {
+      states.forEach(s => {
+        const { ctx, w, h, items } = s;
+        ctx.clearRect(0, 0, w, h);
+        for (const q of items) {
+          q.y -= q.vy;
+          q.x += q.vx;
+          if (q.y < -5) {
+            q.y = h + 5;
+            q.x = Math.random() * w;
+          }
+          if (q.x < -5) q.x = w + 5;
+          if (q.x > w + 5) q.x = -5;
+          const pulse = 0.65 + Math.sin(t * 0.001 + q.p) * 0.35;
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(255,${Math.floor(178 + q.r * 20)},42,${q.a * pulse})`;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = 'rgba(255,180,30,.7)';
+          ctx.arc(q.x, q.y, q.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+      });
+      if (!reduced) particleFrame = window.requestAnimationFrame(drawParticles);
+    }
+
+    resizeParticles();
+    if (reduced) drawParticles(0);
+    else particleFrame = window.requestAnimationFrame(drawParticles);
+
+    window.addEventListener('resize', () => {
+      window.cancelAnimationFrame(particleFrame);
+      resizeParticles();
+      if (reduced) drawParticles(0);
+      else particleFrame = window.requestAnimationFrame(drawParticles);
+    });
+  }
 })();
