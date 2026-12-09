@@ -92,6 +92,69 @@ if(contactTabs.length){
  window.addEventListener('hashchange',syncContactHash);
 }
 
+// Legal Center 3-tab switcher (Privacy Policy / Terms & Conditions / License & Refund Policy).
+const legalSwitch=document.querySelector('.legal-tabs-switch');
+const legalTabs=[...document.querySelectorAll('[data-legal-tab]')];
+if(legalSwitch&&legalTabs.length){
+ const legalPanels=legalTabs.map(tab=>document.getElementById(tab.getAttribute('aria-controls')));
+ const introEyebrow=document.querySelector('.legal-page .page-intro .eyebrow');
+ const introTitle=document.querySelector('.legal-page .page-intro h1');
+ const introCopy=document.querySelector('.legal-page .page-intro p');
+ const legalMeta={
+  privacy:{eyebrow:'YOUR PRIVACY MATTERS',title:'Privacy Policy',copy:'How Shootmagic collects, processes and protects data across our website, Album Maxx 2027 and MotionBook.',docTitle:'Privacy Policy | Shootmagic'},
+  terms:{eyebrow:'SOFTWARE & CLOUD AGREEMENT',title:'Terms & Conditions',copy:'Usage terms, studio licensing rules and platform responsibilities for Shootmagic Album Maxx 2027 and MotionBook.',docTitle:'Terms & Conditions | Shootmagic'},
+  refund:{eyebrow:'LICENSING & BILLING',title:'License & Refund Policy',copy:'Device activation rules, PC transfer support, digital delivery and refund eligibility for Shootmagic software.',docTitle:'License & Refund Policy | Shootmagic'}
+ };
+ function selectLegalTab(index,updateQuery){
+  const activeTab=legalTabs[index];
+  if(!activeTab)return;
+  const key=activeTab.dataset.legalTab||'privacy';
+  legalTabs.forEach((tab,tabIndex)=>{
+   const selected=tabIndex===index;
+   tab.setAttribute('aria-selected',String(selected));
+   tab.tabIndex=selected?0:-1;
+   if(legalPanels[tabIndex])legalPanels[tabIndex].hidden=!selected;
+  });
+  const meta=legalMeta[key];
+  if(meta){
+   if(introEyebrow)introEyebrow.textContent=meta.eyebrow;
+   if(introTitle)introTitle.textContent=meta.title;
+   if(introCopy)introCopy.textContent=meta.copy;
+   document.title=meta.docTitle;
+  }
+  if(updateQuery){
+   try{
+    const nextUrl=new URL(location.href);
+    nextUrl.searchParams.set('tab',key);
+    history.replaceState(null,'',nextUrl.pathname+nextUrl.search);
+   }catch(e){}
+  }
+ }
+ legalTabs.forEach((tab,index)=>{
+  tab.addEventListener('click',()=>selectLegalTab(index,true));
+  tab.addEventListener('keydown',event=>{
+   let next=index;
+   if(event.key==='ArrowRight')next=(index+1)%legalTabs.length;
+   else if(event.key==='ArrowLeft')next=(index-1+legalTabs.length)%legalTabs.length;
+   else if(event.key==='Home')next=0;
+   else if(event.key==='End')next=legalTabs.length-1;
+   else return;
+   event.preventDefault();
+   selectLegalTab(next,true);
+   legalTabs[next].focus();
+  });
+ });
+ function syncLegalFromUrl(){
+  const params=new URLSearchParams(location.search);
+  const hashKey=(location.hash||'').replace('#','').toLowerCase();
+  const wanted=(params.get('tab')||hashKey||legalSwitch.dataset.defaultTab||'privacy').toLowerCase();
+  const foundIndex=legalTabs.findIndex(tab=>tab.dataset.legalTab===wanted);
+  selectLegalTab(foundIndex>=0?foundIndex:0,false);
+ }
+ syncLegalFromUrl();
+ window.addEventListener('hashchange',syncLegalFromUrl);
+}
+
 // Site-wide Christmas festive atmosphere: snow, header lights, pointer trail & click burst.
 (() => {
  const root = document.documentElement;
