@@ -984,3 +984,38 @@ html[data-theme="light"] .lab-calc-ad-badge small{background:#ebfbee;border-colo
 html[data-theme="light"] .footer-nav-buttons a:hover,html[data-theme="light"] .footer-nav-buttons a:focus-visible,html[data-theme="light"] .footer-nav-buttons a[aria-current="page"]{color:#8c6800}
 html[data-theme="light"] .footer-nav-buttons a::after{background:#b58900}
 @media(max-width:991px){.footer-nav-buttons{grid-template-columns:repeat(2,minmax(0,max-content));justify-content:start;gap:8px 24px}}
+
+/* Stylish Point-Wise License Box & Size Badges */
+.license-showcase-box{display:flex;flex-direction:column;gap:16px;border:1px solid #ffd43b44!important;background:linear-gradient(155deg,rgba(255,212,59,.07),rgba(20,22,28,.92) 48%,rgba(14,16,22,.98))!important;box-shadow:0 20px 48px rgba(0,0,0,.35)}
+.license-box-head{display:flex;flex-direction:column;gap:6px}
+.license-box-kicker{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:4px 10px;border-radius:999px;background:#ffd43b1e;border:1px solid #ffd43b4d;color:#ffd43b;font-size:10px;font-weight:700;letter-spacing:1.2px}
+.license-showcase-box h3{margin:2px 0 0!important;font-size:clamp(22px,2vw,27px)!important}
+.license-box-sub{margin:0!important;font-size:13.5px!important;line-height:1.55!important;color:var(--muted)}
+.license-tier-list{display:grid;gap:8px;margin:2px 0;padding:0;list-style:none}
+.license-tier-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.license-tier-row:hover{border-color:#ffd43b66;background:rgba(255,212,59,.07);transform:translateX(2px)}
+.license-tier-row.is-best{border-color:#ffd43b77;background:linear-gradient(90deg,rgba(255,212,59,.13),rgba(255,255,255,.03))}
+.license-tier-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.license-tier-title{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:14px;font-weight:700;color:var(--text)}
+.license-tier-best-tag{padding:2px 7px;border-radius:999px;background:#2f9e44;color:#fff;font-size:9.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.license-tier-spec{font-size:12px;color:var(--muted)}
+.license-tier-pricing{display:flex;align-items:center;gap:8px;flex-shrink:0;white-space:nowrap}
+.license-tier-mrp{font-size:12px;color:var(--muted);opacity:.68;text-decoration:line-through}
+.license-tier-price{font-size:16px;font-weight:800;color:#ffd43b}
+.license-tier-off{padding:3px 8px;border-radius:999px;background:rgba(47,158,68,.2);border:1px solid rgba(81,207,102,.35);color:#74e38c;font-size:10.5px;font-weight:700}
+.license-includes-strip{display:flex;flex-wrap:wrap;gap:6px 14px;padding-top:4px;font-size:12px;color:var(--muted)}
+.license-includes-strip span{display:inline-flex;align-items:center;gap:5px}
+.license-includes-strip i{color:#ffd43b}
+.license-compare-link{display:inline-flex;align-items:center;gap:5px;width:fit-content;font-size:13px;font-weight:700;color:#ffd43b;text-decoration:none}
+.license-compare-link:hover{text-decoration:underline}
+.album-sizes-strip{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:14px 0 12px}
+.album-sizes-label{font-size:11.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#ffd43b;margin-right:2px}
+.album-size-chip{padding:4px 10px;border-radius:999px;border:1px solid rgba(255,212,59,.32);background:rgba(255,212,59,.08);color:var(--text);font-size:12px;font-weight:600;white-space:nowrap}
+html[data-theme="light"] .license-showcase-box{background:linear-gradient(155deg,#fff9e6,#fffdf8 55%,#f9f5e8)!important;box-shadow:0 16px 38px rgba(45,32,8,.08)}
+html[data-theme="light"] .license-box-kicker{background:#b5890018;border-color:#b5890055;color:#8c6800}
+html[data-theme="light"] .license-tier-row{border-color:rgba(80,62,24,.15);background:rgba(255,255,255,.78)}
+html[data-theme="light"] .license-tier-row.is-best{border-color:#b5890088;background:rgba(255,212,59,.14)}
+html[data-theme="light"] .license-tier-price,html[data-theme="light"] .license-compare-link,html[data-theme="light"] .album-sizes-label{color:#8c6800}
+html[data-theme="light"] .license-tier-off{background:rgba(34,139,78,.14);border-color:rgba(34,139,78,.3);color:#146c35}
+html[data-theme="light"] .album-size-chip{border-color:rgba(160,120,20,.32);background:rgba(255,212,59,.16);color:#2d2412}
+@media(max-width:575px){.license-tier-row{flex-wrap:wrap;gap:6px 10px}.license-tier-pricing{width:100%;justify-content:flex-start}}
