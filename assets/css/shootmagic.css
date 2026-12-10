@@ -1181,3 +1181,65 @@ html,body{overflow-x:clip;max-width:100%}
   .am-intro-maxx{font-size:32px}
   .mb-auth-join,.mb-auth-login,.mb-auth-dash{padding:7px 13px;font-size:11px}
 }
+
+/* Unified Shootmagic Account Navbar Pill & Plan Card Dual Actions */
+.header-account-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:8px 14px;
+  margin-left:10px;
+  border-radius:999px;
+  border:1px solid rgba(255,212,59,.45);
+  background:rgba(255,212,59,.12);
+  color:#ffd43b;
+  font-size:12.5px;
+  font-weight:700;
+  text-decoration:none;
+  white-space:nowrap;
+  flex-shrink:0;
+  transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
+}
+.header-account-btn i{font-size:14px}
+.header-account-btn:hover,.header-account-btn:focus-visible{
+  background:#ffd43b;
+  color:#141414;
+  border-color:#ffd43b;
+  transform:translateY(-1px);
+}
+html[data-theme="light"] .header-account-btn{
+  background:#fef6dc;
+  border-color:rgba(162,123,0,.45);
+  color:#7a5b00;
+}
+html[data-theme="light"] .header-account-btn:hover,html[data-theme="light"] .header-account-btn:focus-visible{
+  background:#ffd43b;
+  color:#171717;
+  border-color:#d4a520;
+}
+@media(min-width:768px) and (max-width:1199px){
+  .header .header-account-btn{order:2;margin-left:auto}
+  .header .header-tools{margin-left:8px}
+}
+@media(max-width:767px){
+  .header .header-account-btn{order:2;margin-left:auto;padding:6px 10px;font-size:11.5px;gap:5px}
+  .header .header-tools{margin-left:4px}
+}
+@media(max-width:420px){
+  .header .header-account-btn span{display:none}
+  .header .header-account-btn{padding:7px 9px}
+}
+
+.plan-card-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:auto;
+  padding-top:10px;
+}
+.plan-card-actions .button{
+  flex:1 1 112px;
+  justify-content:center;
+  padding:10px 14px;
+  font-size:12px;
+}
