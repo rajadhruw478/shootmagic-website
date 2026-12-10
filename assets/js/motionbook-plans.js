@@ -76,6 +76,7 @@ motionPlanTabs.forEach((tab,index)=>{
   const gstEl = card.querySelector('[data-lab-gst]');
   const totalEl = card.querySelector('[data-lab-total]');
   const btnTotalEl = card.querySelector('[data-lab-btn-total]');
+  const ctaEl = card.querySelector('.lab-calc-cta');
   const tierBtns = [...card.querySelectorAll('[data-tier-jump]')];
 
   function coinsToSlider(coins) {
@@ -126,6 +127,10 @@ motionPlanTabs.forEach((tab,index)=>{
    if (gstEl) gstEl.textContent = fmt(gst);
    if (totalEl) totalEl.textContent = fmt(total);
    if (btnTotalEl) btnTotalEl.textContent = fmt(total);
+   if (ctaEl) {
+    const planId = mode === 'yearly' ? 'lab-yearly-pack' : 'lab-monthly-pack';
+    ctaEl.href = `https://app.shootmagic.in/?mode=signup&role=lab_owner&plan=${planId}&coins=${coins}&price=${total}&days=${cfg.days}`;
+   }
 
    tierBtns.forEach((btn, idx) => {
     btn.classList.toggle('is-active', idx === tierIndex);
